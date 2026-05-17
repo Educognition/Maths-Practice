@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Practice Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+        }
+        .problem-list li {
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-slate-800 shadow-md border-b border-slate-700 py-6 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-blue-400 tracking-wide">Math Practice Portal</h1>
+            <button id="home-btn" class="hidden text-slate-300 hover:text-white transition-colors flex items-center gap-2" onclick="showView('home')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                </svg>
+                Back to Home
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full p-4 md:p-8">
+        
+        <div id="home-view" class="fade-in block">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Select a Practice Category</h2>
+                <p class="text-slate-400 text-lg">Choose a mathematical concept to view practice problems and story questions.</p>
+            </div>
+
+            <div class="mb-10 bg-slate-800 rounded-2xl shadow-xl overflow-hidden border border-slate-700">
+                <button onclick="toggleParentGuide()" class="w-full px-6 py-5 text-left flex justify-between items-center transition-colors focus:outline-none bg-slate-800 hover:bg-slate-700 group">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-blue-900/50 text-blue-400 p-3 rounded-xl group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-white">Parent & Educator Guide</h3>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/50 p-2 rounded-full">
+                        <svg id="guide-chevron" class="w-6 h-6 text-slate-300 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </button>
+                
+                <div id="parent-guide-content" class="hidden px-6 pb-8 text-slate-300 space-y-8 border-t border-slate-700 bg-slate-900/40 pt-6">
+                    
+                    <!-- Intro -->
+                    <div class="space-y-4 max-w-4xl">
+                        <p class="text-lg leading-relaxed">When students hit the intermediate years and struggle heavily with math, it is usually because they were pushed into memorizing formulas (abstract math) before they truly understood how numbers work (concrete math).</p>
+                        <p class="text-lg leading-relaxed text-blue-200 border-l-4 border-blue-500 pl-4 bg-blue-900/20 py-2 rounded-r-lg">If traditional stacking methods and rote memorization are causing frustration, we need to step backward to move forward.</p>
+                        
+                        <!-- General CPA Approach Video -->
+                        <div class="mt-4 bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-lg">
+                            <h5 class="text-white font-bold mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                Watch: The CPA Approach Explained
+                            </h5>
+                            <a href="https://www.youtube.com/watch?v=DSqutkJlI4c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-semibold py-2 px-5 rounded-lg transition-colors duration-200 shadow-md">
+                                <span>Watch on YouTube</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- The Golden Rule -->
+                    <div class="bg-slate-800 border border-slate-600 rounded-xl p-6 shadow-inner">
+                        <h4 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <span class="text-yellow-400">★</span> The Golden Rule: Stop Writing, Start Doing
+                        </h4>
+                        <p class="mb-5 text-lg">When your student is stuck, put the pencil down. We need to use the <strong>CPA Approach</strong>:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <h5 class="font-bold text-blue-400 mb-2 flex items-center gap-2"><span class="bg-blue-900 text-blue-200 px-2 py-1 rounded text-xs">C</span> Concrete (Doing)</h5>
+                                <p class="text-sm">Use physical objects they can touch and move (Lego, coins, dry pasta, blocks). If they can't solve the problem with objects, they aren't ready for pencil and paper.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <h5 class="font-bold text-purple-400 mb-2 flex items-center gap-2"><span class="bg-purple-900 text-purple-200 px-2 py-1 rounded text-xs">P</span> Pictorial (Seeing)</h5>
+                                <p class="text-sm">Draw out the problem using tallies, boxes, or dots.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <h5 class="font-bold text-teal-400 mb-2 flex items-center gap-2"><span class="bg-teal-900 text-teal-200 px-2 py-1 rounded text-xs">A</span> Abstract (Symbolic)</h5>
+                                <p class="text-sm">Once the concept makes visual sense, <em>then</em> we introduce written numbers (+, -, ×, ÷).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Addition & Subtraction -->
+                        <div class="bg-slate-800/80 rounded-xl p-6 border border-slate-700 hover:border-blue-500/50 transition-colors">
+                            <h4 class="text-xl font-bold text-white mb-2 border-b border-slate-600 pb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                1. Addition & Sub
+                            </h4>
+                            <p class="text-sm text-slate-400 mb-5 font-medium italic">Goal: Stop counting one-by-one on fingers and start seeing numbers in chunks.</p>
+                            <ul class="space-y-6">
+                                <li>
+                                    <strong class="text-blue-300 block mb-1">The "Making 10" Strategy (Ten-Frames)</strong>
+                                    <p class="text-sm leading-relaxed mb-3">A ten-frame is just a drawn 2x5 grid. Give your child counters and have them represent numbers. If they need to add 8 + 4, they put 8 counters in one frame. They will visually see there are 2 empty spaces. They take 2 from the 4 to fill the frame (making 10), leaving 2 left over. They can immediately see the answer is 12. This builds the mental math habit of anchoring to 10.</p>
+                                    
+                                    <a href="https://www.youtube.com/watch?v=q9h4skGoWJ8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 font-semibold bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700 hover:border-slate-500 transition-all mt-1 shadow-sm">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                        Watch: Make 10 Strategy
+                                    </a>
+                                </li>
+                                <li class="pt-4 border-t border-slate-700">
+                                    <strong class="text-red-300 block mb-1">Borrowing and Carrying (Base-10 Blocks)</strong>
+                                    <p class="text-sm leading-relaxed mb-3">If your child struggles with "borrowing" (like 32 - 15), get small blocks (ones) and sticks of ten blocks (tens). Ask them to physically take 5 ones away from 2 ones. They will see it's impossible. They must physically trade one of their "ten-sticks" for 10 single blocks. Suddenly, they have 12 ones, and can easily take 5 away. It makes regrouping a physical reality rather than a confusing rule.</p>
+                                    
+                                    <a href="https://www.youtube.com/watch?v=Ds226Vh7epg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-red-400 hover:text-red-300 font-semibold bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700 hover:border-slate-500 transition-all mt-1 shadow-sm">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                        Watch: Base 10 Blocks Subtraction
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Multiplication & Division -->
+                        <div class="bg-slate-800/80 rounded-xl p-6 border border-slate-700 hover:border-green-500/50 transition-colors">
+                            <h4 class="text-xl font-bold text-white mb-2 border-b border-slate-600 pb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                2. Mult & Division
+                            </h4>
+                            <p class="text-sm text-slate-400 mb-5 font-medium italic">Goal: Move away from rote memorization and understand that multiplication is scaling/grouping, and division is fair sharing.</p>
+                            <ul class="space-y-6">
+                                <li>
+                                    <strong class="text-green-300 block mb-1">Arrays (Rows and Columns)</strong>
+                                    <p class="text-sm leading-relaxed">If a child is struggling with 3 × 4, don't just flashcard them. Have them lay out 3 rows of 4 Lego bricks. Then have them turn the board sideways to see 4 rows of 3. This physically proves that 3 × 4 is the exact same as 4 × 3, cutting the amount of times tables they need to memorize in half.</p>
+                                </li>
+                                <li class="pt-4 border-t border-slate-700">
+                                    <strong class="text-green-300 block mb-1">The Area Model (Box Method) for Big Numbers</strong>
+                                    <p class="text-sm leading-relaxed mb-3">If traditional long multiplication is causing them to forget placeholder zeros, draw a rectangle. To multiply 14 × 23, break it into easier chunks based on place value: (10 + 4) and (20 + 3). Make a 2x2 grid and multiply the chunks: 10×20, 10×3, 4×20, and 4×3. Add the four small answers together. It breaks an overwhelming problem into manageable bites.</p>
+                                    
+                                    <a href="https://www.youtube.com/watch?v=MVZRD4Fa1OY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-green-400 hover:text-green-300 font-semibold bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700 hover:border-slate-500 transition-all mt-1 shadow-sm">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                        Watch: Area Model Multiplication
+                                    </a>
+                                </li>
+                                <li class="pt-4 border-t border-slate-700">
+                                    <strong class="text-purple-300 block mb-1">Bar Modelling for Division Word Problems</strong>
+                                    <p class="text-sm leading-relaxed mb-3">Word problems overwhelm students. If a problem says, "20 apples are shared among 4 friends," have them draw one long rectangular bar representing the total (20). Then, have them slice the bar into 4 equal chunks. They then visually distribute the 20 into the boxes. This reduces the mental load of decoding math language.</p>
+                                    
+                                    <a href="https://www.youtube.com/watch?v=WDNeY-PXktc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 font-semibold bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700 hover:border-slate-500 transition-all mt-1 shadow-sm">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                        Watch: Bar Modelling Division
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Factors & Multiples -->
+                        <div class="bg-slate-800/80 rounded-xl p-6 border border-slate-700 hover:border-yellow-500/50 transition-colors h-fit">
+                            <h4 class="text-xl font-bold text-white mb-2 border-b border-slate-600 pb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"></path></svg>
+                                3. Multiples & Factors
+                            </h4>
+                            <p class="text-sm text-slate-400 mb-5 font-medium italic">Goal: Understand that factors are the "building blocks" of numbers, and multiples are repeating patterns.</p>
+                            <ul class="space-y-6">
+                                <li>
+                                    <strong class="text-yellow-300 block mb-1">Building Rectangles (For Factors)</strong>
+                                    <p class="text-sm leading-relaxed">Give your student 12 square tiles or cut-out pieces of paper. Ask them, "How many different complete rectangles can you build using exactly 12 tiles?" They will build a long 1x12 line, a 2x6 rectangle, and a 3x4 rectangle. This physically shows them that the factors of 12 are 1, 2, 3, 4, 6, and 12. Give them 7 tiles, and they will discover they can only build a 1x7 line—a brilliant, tactile way to discover Prime Numbers.</p>
+                                </li>
+                                <li class="pt-4 border-t border-slate-700">
+                                    <strong class="text-yellow-300 block mb-1">The Hundred Chart (For Multiples)</strong>
+                                    <p class="text-sm leading-relaxed">Print a 1-100 number grid. Have your child color in every 3rd number with a highlighter. They will see a visual, diagonal pattern emerge. Multiples aren't random; they are predictable patterns.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Category Buttons -->
+                <button onclick="showView('addition')" class="group bg-slate-800 border border-slate-700 rounded-xl p-8 hover:bg-slate-700 hover:border-blue-500 transition-all text-left flex flex-col items-start shadow-lg">
+                    <div class="bg-blue-900/50 text-blue-400 rounded-lg p-3 mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Addition</h3>
+                    <p class="text-slate-400">Basic arithmetic to 4-digit problems with carrying.</p>
+                </button>
+
+                <button onclick="showView('subtraction')" class="group bg-slate-800 border border-slate-700 rounded-xl p-8 hover:bg-slate-700 hover:border-red-500 transition-all text-left flex flex-col items-start shadow-lg">
+                    <div class="bg-red-900/50 text-red-400 rounded-lg p-3 mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Subtraction</h3>
+                    <p class="text-slate-400">Simple subtraction up to 4-digit problems with borrowing.</p>
+                </button>
+
+                <button onclick="showView('multiplication')" class="group bg-slate-800 border border-slate-700 rounded-xl p-8 hover:bg-slate-700 hover:border-green-500 transition-all text-left flex flex-col items-start shadow-lg">
+                    <div class="bg-green-900/50 text-green-400 rounded-lg p-3 mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Multiplication</h3>
+                    <p class="text-slate-400">Single digit up to complex double-digit multiplication.</p>
+                </button>
+
+                <button onclick="showView('division')" class="group bg-slate-800 border border-slate-700 rounded-xl p-8 hover:bg-slate-700 hover:border-purple-500 transition-all text-left flex flex-col items-start shadow-lg">
+                    <div class="bg-purple-900/50 text-purple-400 rounded-lg p-3 mb-4 font-bold text-2xl group-hover:scale-110 transition-transform">÷</div>
+                    <h3 class="text-2xl font-bold mb-2">Division</h3>
+                    <p class="text-slate-400">Simple division leading into double-digit long division.</p>
+                </button>
+
+                <button onclick="showView('factors')" class="group bg-slate-800 border border-slate-700 rounded-xl p-8 hover:bg-slate-700 hover:border-yellow-500 transition-all text-left flex flex-col items-start shadow-lg">
+                    <div class="bg-yellow-900/50 text-yellow-400 rounded-lg p-3 mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Factors & Multiples</h3>
+                    <p class="text-slate-400">Finding factors, multiples, GCF, and LCM problems.</p>
+                </button>
+
+                <button onclick="showView('algebra')" class="group bg-slate-800 border border-slate-700 rounded-xl p-8 hover:bg-slate-700 hover:border-teal-500 transition-all text-left flex flex-col items-start shadow-lg">
+                    <div class="bg-teal-900/50 text-teal-400 rounded-lg p-3 mb-4 font-bold text-2xl group-hover:scale-110 transition-transform">x²</div>
+                    <h3 class="text-2xl font-bold mb-2">GEMA & Algebra</h3>
+                    <p class="text-slate-400">Order of operations and solving basic algebraic equations.</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Container where JS will inject the generated problems -->
+        <div id="dynamic-view-container" class="hidden fade-in w-full"></div>
+
+    </main>
+
+    <div id="help-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-600 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden fade-in">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-slate-700 flex justify-between items-center bg-slate-800/50">
+                <h3 id="modal-title" class="text-2xl font-bold text-white">Help & Guide</h3>
+                <button onclick="closeHelp()" class="text-slate-400 hover:text-white transition-colors p-2 rounded-full hover:bg-slate-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-grow">
+                <div class="mb-6">
+                    <h4 class="text-xl font-semibold text-slate-200 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        General Guide
+                    </h4>
+                    <p id="modal-guide" class="text-slate-300 leading-relaxed bg-slate-900 p-4 rounded-lg border border-slate-700">
+                        Guide text goes here.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-semibold text-slate-200 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Common Errors to Watch Out For
+                    </h4>
+                    <ul id="modal-errors" class="list-disc pl-5 space-y-2 text-slate-300 bg-red-900/10 p-4 rounded-lg border border-red-900/30">
+                        <!-- Errors injected via JS -->
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-slate-700 text-right bg-slate-800/50">
+                <button onclick="closeHelp()" class="bg-slate-700 hover:bg-slate-600 text-white font-medium py-2 px-6 rounded-lg transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const Utils = {
+            rand: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,
+            pick: (arr) => arr[Math.floor(Math.random() * arr.length)],
+            format: (num) => num.toLocaleString('en-US'),
+            getFactors: (n) => {
+                let factors = [];
+                for (let i = 1; i <= Math.sqrt(n); i++) {
+                    if (n % i === 0) { factors.push(i); if (n / i !== i) factors.push(n / i); }
+                }
+                return factors.sort((a, b) => a - b).join(', ');
+            },
+            getMultiples: (n, count) => Array.from({length: count}, (_, i) => n * (i + 1)).join(', '),
+            getGCF: (a, b) => { while(b) { let t = b; b = a % b; a = t; } return a; },
+            getLCM: (a, b) => { let gcf = Utils.getGCF(a, b); return (a * b) / gcf; }
+        };
+
+        // Helpers to force specific math rules for the dynamic generators
+        function genNoCarry(lenA, lenB) {
+            let a='', b='';
+            for(let i=0; i<Math.max(lenA, lenB); i++) {
+                let d1 = Utils.rand(1, 8); let d2 = Utils.rand(0, 9-d1);
+                if (i < lenA) a += d1; if (i < lenB) b += d2;
+            }
+            return [parseInt(a), parseInt(b)];
+        }
+
+        function genNoBorrow(len) {
+            let a='', b='';
+            for(let i=0; i<len; i++) {
+                let d1 = Utils.rand(2, 9); let d2 = Utils.rand(1, d1);
+                a += d1; b += d2;
+            }
+            return [parseInt(a), parseInt(b)];
+        }
+
+        const ProblemData = {
+            addition: {
+                title: "Addition Practice",
+                desc: "Work your way from simple addition to four-digit problems.",
+                theme: { text: "text-blue-300", title: "text-blue-400", bg: "bg-blue-600", hover: "hover:bg-blue-500" },
+                khanLink: "https://www.khanacademy.org/math/arithmetic/arith-review-add-subtract",
+                levels: [
+                    {
+                        title: "Level 1: No Carrying (Super Simple)",
+                        gen: () => { const [a, b] = genNoCarry(2, 2); return { q: `${a} + ${b} =`, a: a+b }; }
+                    },
+                    {
+                        title: "Level 2: Intro to Carrying",
+                        gen: () => { const a = Utils.rand(15, 89), b = Utils.rand(15, 89); return { q: `${a} + ${b} =`, a: a+b }; }
+                    },
+                    {
+                        title: "Level 3: Four-Digit (No Carrying)",
+                        gen: () => { const [a, b] = genNoCarry(4, 4); return { q: `${Utils.format(a)} + ${Utils.format(b)} =`, a: Utils.format(a+b) }; }
+                    },
+                    {
+                        title: "Level 4: Four-Digit (With Carrying)",
+                        gen: () => { const a = Utils.rand(1000, 8999), b = Utils.rand(1000, 8999); return { q: `${Utils.format(a)} + ${Utils.format(b)} =`, a: Utils.format(a+b) }; }
+                    }
+                ],
+                stories: [
+                    {
+                        title: "The Apple Orchard",
+                        gen: () => {
+                            let a = Utils.rand(20, 50), b = Utils.rand(10, 30);
+                            return { text: `Liam went to an orchard and picked <strong>${a}</strong> red apples and <strong>${b}</strong> green apples. How many apples did he pick in total?`, q: `${a} + ${b} =`, a: a+b };
+                        }
+                    },
+                    {
+                        title: "The Concert Tickets",
+                        gen: () => {
+                            let a = Utils.rand(2000, 4500), b = Utils.rand(2000, 4500);
+                            return { text: `On Friday night, a theater sold <strong>${Utils.format(a)}</strong> tickets. On Saturday night, they sold <strong>${Utils.format(b)}</strong> tickets. Totaling both nights, how many tickets did the theater sell?`, q: `${Utils.format(a)} + ${Utils.format(b)} =`, a: Utils.format(a+b) };
+                        }
+                    }
+                ]
+            },
+            subtraction: {
+                title: "Subtraction Practice",
+                desc: "Master subtraction, from simple equations to borrowing.",
+                theme: { text: "text-red-300", title: "text-red-400", bg: "bg-red-600", hover: "hover:bg-red-500" },
+                khanLink: "https://www.khanacademy.org/math/arithmetic/arith-review-add-subtract/arith-review-subtraction/v/basic-subtraction",
+                levels: [
+                    {
+                        title: "Level 1: No Borrowing",
+                        gen: () => { const [a, b] = genNoBorrow(2); return { q: `${a} - ${b} =`, a: a-b }; }
+                    },
+                    {
+                        title: "Level 2: Intro to Borrowing",
+                        gen: () => { 
+                            let a = Utils.rand(30, 90), b = Utils.rand(15, a-5);
+                            let a1 = a % 10, b1 = b % 10;
+                            if (a1 >= b1) { b += (a1 - b1 + 1); if(b>=a) b-=10; } // Force borrow
+                            return { q: `${a} - ${b} =`, a: a-b }; 
+                        }
+                    },
+                    {
+                        title: "Level 3: Four-Digit (No Borrowing)",
+                        gen: () => { const [a, b] = genNoBorrow(4); return { q: `${Utils.format(a)} - ${Utils.format(b)} =`, a: Utils.format(a-b) }; }
+                    },
+                    {
+                        title: "Level 4: Four-Digit (With Borrowing)",
+                        gen: () => { const a = Utils.rand(5000, 9999), b = Utils.rand(1000, a-100); return { q: `${Utils.format(a)} - ${Utils.format(b)} =`, a: Utils.format(a-b) }; }
+                    }
+                ],
+                stories: [
+                    {
+                        title: "The Marble Collection",
+                        gen: () => {
+                            let a = Utils.rand(40, 80), b = Utils.rand(10, 30);
+                            return { text: `Leo started the day with <strong>${a}</strong> marbles. He gave <strong>${b}</strong> of them to his best friend. How many marbles does Leo have left?`, q: `${a} - ${b} =`, a: a-b };
+                        }
+                    },
+                    {
+                        title: "The Road Trip",
+                        gen: () => {
+                            let a = Utils.rand(3000, 5000), b = Utils.rand(1000, 2500);
+                            return { text: `A family is taking a <strong>${Utils.format(a)}</strong> kilometer road trip. They have already driven <strong>${Utils.format(b)}</strong> kilometers. How many kilometers do they still have left to drive?`, q: `${Utils.format(a)} - ${Utils.format(b)} =`, a: Utils.format(a-b) };
+                        }
+                    }
+                ]
+            },
+            multiplication: {
+                title: "Multiplication Practice",
+                desc: "Build your skills from single-digit to complex double-digit.",
+                theme: { text: "text-green-300", title: "text-green-400", bg: "bg-green-600", hover: "hover:bg-green-500" },
+                khanLink: "https://www.khanacademy.org/math/arithmetic/arith-review-multiply-divide",
+                levels: [
+                    {
+                        title: "Level 1: No Carrying",
+                        gen: () => { let a = Utils.rand(1, 4) * 10 + Utils.rand(1, 4), b = Utils.rand(2, 2); return { q: `${a} × ${b} =`, a: a*b }; }
+                    },
+                    {
+                        title: "Level 2: Intro to Carrying",
+                        gen: () => { const a = Utils.rand(15, 99), b = Utils.rand(3, 9); return { q: `${a} × ${b} =`, a: a*b }; }
+                    },
+                    {
+                        title: "Level 3: Double-Digit (No Carrying)",
+                        gen: () => { let a = Utils.rand(1, 3) * 10 + Utils.rand(1, 3), b = Utils.rand(1, 2) * 10 + Utils.rand(1, 2); return { q: `${a} × ${b} =`, a: a*b }; }
+                    },
+                    {
+                        title: "Level 4: Double-Digit (With Carrying)",
+                        gen: () => { const a = Utils.rand(25, 99), b = Utils.rand(15, 99); return { q: `${a} × ${b} =`, a: a*b }; }
+                    }
+                ],
+                stories: [
+                    {
+                        title: "The Art Class Markers",
+                        gen: () => {
+                            let a = Utils.rand(3, 8), b = Utils.rand(50, 150);
+                            return { text: `An art school orders <strong>${a}</strong> large boxes of markers. Each box contains <strong>${b}</strong> markers. How many markers did the school order altogether?`, q: `${b} × ${a} =`, a: a*b };
+                        }
+                    },
+                    {
+                        title: "The Pastry Trays",
+                        gen: () => {
+                            let a = Utils.rand(12, 30), b = Utils.rand(20, 40);
+                            return { text: `A catering company prepares <strong>${a}</strong> large trays of pastries for an event. If each tray holds <strong>${b}</strong> pastries, how many total pastries did they prepare?`, q: `${b} × ${a} =`, a: a*b };
+                        }
+                    }
+                ]
+            },
+            division: {
+                title: "Division Practice",
+                desc: "From basic division facts to double-digit long division.",
+                theme: { text: "text-purple-300", title: "text-purple-400", bg: "bg-purple-600", hover: "hover:bg-purple-500" },
+                khanLink: "https://www.khanacademy.org/math/arithmetic/arith-review-multiply-divide/arith-review-division/v/division-1",
+                levels: [
+                    {
+                        title: "Level 1: Single Divisor (No Regrouping)",
+                        gen: () => { let d = Utils.rand(2, 4), q = Utils.rand(1, 4) * 10 + Utils.rand(1, 4); return { q: `${d*q} ÷ ${d} =`, a: q }; }
+                    },
+                    {
+                        title: "Level 2: Single Divisor (With Regrouping)",
+                        gen: () => { const d = Utils.rand(3, 8), q = Utils.rand(15, 99); return { q: `${d*q} ÷ ${d} =`, a: q }; }
+                    },
+                    {
+                        title: "Level 3: Double-Digit Divisors (Simple)",
+                        gen: () => { const d = Utils.rand(11, 25), q = Utils.rand(2, 9); return { q: `${d*q} ÷ ${d} =`, a: q }; }
+                    },
+                    {
+                        title: "Level 4: 4-Digit ÷ 2-Digit (Long Division)",
+                        gen: () => { const d = Utils.rand(12, 45), q = Utils.rand(105, 350); return { q: `${Utils.format(d*q)} ÷ ${d} =`, a: q }; }
+                    }
+                ],
+                stories: [
+                    {
+                        title: "The Marathon Waves",
+                        gen: () => {
+                            let d = Utils.rand(2, 4), q = Utils.rand(1000, 2500);
+                            return { text: `A city marathon has <strong>${Utils.format(d*q)}</strong> runners. To keep the starting line safe, the organizers split the runners into <strong>${d}</strong> equal starting waves. How many runners are in each wave?`, q: `${Utils.format(d*q)} ÷ ${d} =`, a: q };
+                        }
+                    },
+                    {
+                        title: "The Marathon Medals",
+                        gen: () => {
+                            let d = Utils.rand(8, 15), q = Utils.rand(100, 250);
+                            return { text: `A marathon organizer has <strong>${Utils.format(d*q)}</strong> finisher medals. She wants to split them completely and evenly among the <strong>${d}</strong> different volunteer stations. How many medals does each station get?`, q: `${Utils.format(d*q)} ÷ ${d} =`, a: q };
+                        }
+                    }
+                ]
+            },
+            factors: {
+                title: "Factors & Multiples",
+                desc: "Practice finding factors, multiples, GCF, and LCM.",
+                theme: { text: "text-yellow-300", title: "text-yellow-400", bg: "bg-yellow-600", hover: "hover:bg-yellow-500" },
+                khanLink: "https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples",
+                levels: [
+                    {
+                        title: "Level 1: Finding All Factors",
+                        gen: () => { const n = Utils.pick([12, 18, 24, 30, 36, 42, 45, 48, 60, 72, 100]); return { q: `Factors of ${n}:`, a: Utils.getFactors(n) }; }
+                    },
+                    {
+                        title: "Level 2: Listing Multiples (First 5)",
+                        gen: () => { const n = Utils.rand(3, 15); return { q: `First 5 multiples of ${n}:`, a: Utils.getMultiples(n, 5) }; }
+                    },
+                    {
+                        title: "Level 3: Greatest Common Factor (GCF)",
+                        gen: () => { 
+                            let f = Utils.rand(2, 8), a = f * Utils.rand(2, 5), b = f * Utils.rand(2, 5);
+                            while(a === b) b = f * Utils.rand(2, 5);
+                            return { q: `GCF of ${a} & ${b}:`, a: Utils.getGCF(a, b) }; 
+                        }
+                    },
+                    {
+                        title: "Level 4: Least Common Multiple (LCM)",
+                        gen: () => { 
+                            let a = Utils.rand(3, 12), b = Utils.rand(3, 12);
+                            while(a === b) b = Utils.rand(3, 12);
+                            return { q: `LCM of ${a} & ${b}:`, a: Utils.getLCM(a, b) }; 
+                        }
+                    }
+                ],
+                stories: [
+                    {
+                        title: "The Snack Bags (GCF)",
+                        gen: () => {
+                            let f = Utils.rand(4, 8), a = f * Utils.rand(2,4), b = f * Utils.rand(3,5);
+                            while(a===b) b = f * Utils.rand(3,5);
+                            return { text: `A camp counselor has <strong>${a}</strong> boxes of raisins and <strong>${b}</strong> sticks of string cheese. What is the <strong>greatest</strong> number of identical snack bags she can make with no food left over?`, q: `GCF of ${a} & ${b} =`, a: Utils.getGCF(a, b) };
+                        }
+                    },
+                    {
+                        title: "The Flashing Lights (LCM)",
+                        gen: () => {
+                            let a = Utils.rand(3, 8), b = Utils.rand(4, 10);
+                            while(a===b) b = Utils.rand(4, 10);
+                            return { text: `The blue lights flash every <strong>${a}</strong> seconds, and the red lights flash every <strong>${b}</strong> seconds. In how many seconds will both strands flash <strong>at the exact same time again</strong>?`, q: `LCM of ${a} & ${b} =`, a: Utils.getLCM(a, b) };
+                        }
+                    }
+                ]
+            },
+            algebra: {
+                title: "GEMA & Algebra",
+                desc: "Order of operations (Grouping, Exponents, Mult/Div, Add/Sub) and basic equations.",
+                theme: { text: "text-teal-300", title: "text-teal-400", bg: "bg-teal-600", hover: "hover:bg-teal-500" },
+                khanLink: "https://www.khanacademy.org/math/algebra-basics",
+                levels: [
+                    {
+                        title: "Level 1: GEMA (Order of Operations)",
+                        gen: () => { 
+                            let type = Utils.rand(1, 3);
+                            if(type===1) { let a=Utils.rand(10,25), b=Utils.rand(2,5), c=Utils.rand(2,4); return {q: `${a} - ${b} × ${c} =`, a: a - (b*c)}; }
+                            if(type===2) { let a=Utils.rand(3,8), b=Utils.rand(2,5), c=Utils.rand(2,4); return {q: `(${a} + ${b}) × ${c} =`, a: (a+b)*c}; }
+                            let a=Utils.rand(2,5), b=Utils.rand(2,8); return {q: `${a}² + ${b} =`, a: (a*a)+b};
+                        }
+                    },
+                    {
+                        title: "Level 2: One-Step Equations",
+                        gen: () => { 
+                            let x = Utils.rand(5, 20), a = Utils.rand(2, 15), v = Utils.pick(['x', 'y', 'w', 'm']);
+                            if (Utils.rand(0,1)) return { q: `${v} + ${a} = ${x+a}  →  ${v} =`, a: x };
+                            return { q: `${Utils.rand(2,6)}${v} = ${Utils.rand(2,6)*x}  →  ${v} =`, a: x };
+                        }
+                    },
+                    {
+                        title: "Level 3: Two-Step Equations",
+                        gen: () => { 
+                            let x = Utils.rand(2, 12), a = Utils.rand(2, 6), b = Utils.rand(2, 15), v = Utils.pick(['x', 'y', 'w']);
+                            let op = Utils.rand(0,1) ? '+' : '-'; let c = op === '+' ? (a*x + b) : (a*x - b);
+                            return { q: `${a}${v} ${op} ${b} = ${c}  →  ${v} =`, a: x };
+                        }
+                    }
+                ],
+                stories: [
+                    {
+                        title: "The T-Shirt Order (GEMA)",
+                        gen: () => {
+                            let price = Utils.rand(12, 20), qty = Utils.rand(3, 6), discount = Utils.rand(5, 12), shipping = Utils.rand(5, 10);
+                            return { text: `A store sells shirts for <strong>$${price}</strong>. A club orders <strong>${qty}</strong> shirts. They use a coupon for <strong>$${discount}</strong> off. They pay a flat <strong>$${shipping}</strong> fee for shipping.`, q: `(${price} × ${qty}) - ${discount} + ${shipping} =`, a: `$${(price*qty)-discount+shipping}` };
+                        }
+                    },
+                    {
+                        title: "The Bicycle Rental (Algebra)",
+                        gen: () => {
+                            let flat = Utils.rand(10, 25), hourly = Utils.rand(4, 8), hours = Utils.rand(2, 6), total = flat + (hourly * hours);
+                            return { text: `A rental shack charges a flat fee of <strong>$${flat}</strong> plus <strong>$${hourly} per hour</strong>. If Sarah's total bill was <strong>$${total}</strong>, for how many hours (h) did she rent the bicycle?`, q: `${hourly}h + ${flat} = ${total}  →  h =`, a: hours };
+                        }
+                    }
+                ]
+            }
+        };
+
+        function renderView(catId) {
+            const data = ProblemData[catId];
+            const container = document.getElementById('dynamic-view-container');
+            
+            let html = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-slate-700 pb-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2">${data.title}</h2>
+                        <p class="text-slate-400">${data.desc}</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex flex-wrap gap-3">
+                        <button onclick="renderView('${catId}')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-colors border border-slate-600 group">
+                            <svg class="w-5 h-5 text-slate-300 group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            New Problems
+                        </button>
+                        <a href="${data.khanLink}" target="_blank" rel="noopener noreferrer" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-colors border border-slate-600 group">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 14.5l-6-2.73v4.73l6 2.73 6-2.73v-4.73l-6 2.73z"/></svg>
+                            Khan Lesson
+                        </a>
+                        <button onclick="openHelp('${catId}')" class="${data.theme.bg} ${data.theme.hover} text-white font-semibold py-2 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Help & Guide
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            `;
+
+            // Render standard equation levels
+            data.levels.forEach(level => {
+                html += `<div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-sm">
+                            <h3 class="text-xl font-semibold mb-4 ${data.theme.text}">${level.title}</h3>
+                            <ul class="problem-list flex flex-col gap-3">`;
+                // Generate 6 problems per level
+                for(let i=0; i<6; i++) {
+                    const prob = level.gen();
+                    html += `<li class="flex items-center justify-between gap-3 border-b border-slate-700/50 pb-2 last:border-0 last:pb-0">
+                                <span class="font-mono text-lg text-slate-200 tracking-wider">${prob.q}</span>
+                                <button onclick="revealAnswer(this, '${prob.a}', '${data.theme.bg}', '${data.theme.hover}')" title="Show Answer" class="px-3 py-1 bg-slate-900 hover:bg-slate-700 text-slate-400 text-sm font-bold rounded transition-colors duration-200 focus:outline-none min-w-[3.5rem] font-mono shadow-inner border border-slate-600">?</button>
+                             </li>`;
+                }
+                html += `</ul></div>`;
+            });
+
+            html += `</div>`;
+
+            // Render Story Problems if they exist
+            if (data.stories && data.stories.length > 0) {
+                html += `<div class="bg-slate-800 rounded-xl p-6 border border-slate-700 shadow-sm">
+                            <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-600 pb-2">Story Problems</h3>`;
+                data.stories.forEach(story => {
+                    const prob = story.gen();
+                    html += `<div class="mb-6 last:mb-0">
+                                <h4 class="text-lg font-semibold ${data.theme.title} mb-2">${story.title}</h4>
+                                <p class="text-slate-300 mb-3 leading-relaxed">${prob.text}</p>
+                                <div class="flex items-center justify-between gap-3 bg-slate-900 p-3 rounded-lg border border-slate-700 max-w-sm">
+                                    <span class="font-mono text-slate-300">${prob.q}</span>
+                                    <button onclick="revealAnswer(this, '${prob.a}', '${data.theme.bg}', '${data.theme.hover}')" title="Show Answer" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-400 text-sm font-bold rounded transition-colors duration-200 focus:outline-none min-w-[3.5rem] font-mono shadow-inner border border-slate-600">?</button>
+                                </div>
+                             </div>`;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function revealAnswer(btn, answer, bgClass, hoverClass) {
+            btn.textContent = answer;
+            // Remove neutral styling
+            btn.classList.remove('bg-slate-900', 'bg-slate-800', 'hover:bg-slate-700', 'text-slate-400');
+            // Add colorful active styling matching the category theme
+            btn.classList.add(bgClass, hoverClass, 'text-white', 'shadow-md');
+            btn.onclick = null; // Disable clicking again
+            btn.title = "Answer Revealed";
+            btn.style.cursor = "default";
+        }
+
+        const helpData = {
+            addition: {
+                title: "Addition Guide",
+                guide: "When adding, always line up your numbers vertically by their place value (ones over ones, tens over tens). Start adding from the far right column and work your way to the left. If a column adds up to 10 or more, write down the ones digit and 'carry' the tens digit to the top of the next column to the left.",
+                errors: [
+                    "<strong>Misaligning numbers:</strong> Not lining up the ones, tens, and hundreds places correctly before adding.",
+                    "<strong>Forgetting to carry:</strong> Writing '14' at the bottom of a column instead of writing '4' and carrying the '1'.",
+                    "<strong>Forgetting the carried number:</strong> Successfully carrying the '1' to the next column, but forgetting to actually add it to the other numbers in that column."
+                ]
+            },
+            subtraction: {
+                title: "Subtraction Guide",
+                guide: "Stack numbers vertically, aligning the place values. Always put the larger number on top. Subtract straight down starting from the right. If the top digit is smaller than the bottom digit, you cannot subtract! You must 'borrow' (or regroup) 10 from the neighbor to the left.",
+                errors: [
+                    "<strong>Subtracting bottom-up:</strong> If the problem is 2 - 8, simply writing '6' instead of borrowing from the next column.",
+                    "<strong>Forgetting to decrease:</strong> When borrowing 10 from a neighbor, forgetting to cross out the neighbor and make it one digit smaller.",
+                    "<strong>Zero borrowing confusion:</strong> Getting stuck when trying to borrow from a '0'. (Hint: You have to keep moving left until you find a non-zero number, borrow from it, and pass it back down the line)."
+                ]
+            },
+            multiplication: {
+                title: "Multiplication Guide",
+                guide: "For multi-digit problems, multiply the top number by the ones digit of the bottom number first. Then, multiply the top number by the tens digit of the bottom number. <strong>Crucial step:</strong> Before you start multiplying by the tens digit, you must put a zero ('0') on the next line as a placeholder. Finally, add the two rows together.",
+                errors: [
+                    "<strong>Forgetting the placeholder zero:</strong> Moving to the second row of a double-digit problem and forgetting to put a '0' in the ones place before multiplying.",
+                    "<strong>Adding instead of multiplying:</strong> Accidentally switching rules in your brain and adding the digits together.",
+                    "<strong>Messing up the final addition:</strong> Doing all the hard multiplication correctly, but making a simple addition mistake at the very end."
+                ]
+            },
+            division: {
+                title: "Division Guide",
+                guide: "Division works from left to right! Follow the standard steps: Divide, Multiply, Subtract, Bring down (D-M-S-B). See how many times the outside number goes into the inside number. Write that on top. Multiply it back, subtract the difference, and bring down the next number. Repeat!",
+                errors: [
+                    "<strong>Misplacing the quotient:</strong> Writing the answer number on top of the wrong digit of the dividend, causing place value errors.",
+                    "<strong>Forgetting the zero:</strong> If you bring a number down and the divisor still can't fit into it, you MUST put a '0' on top before bringing down the next number.",
+                    "<strong>Remainder is too big:</strong> If you subtract and the leftover number is bigger than your divisor, your top number wasn't big enough!"
+                ]
+            },
+            factors: {
+                title: "Factors & Multiples Guide",
+                guide: "<strong>Factors</strong> are numbers you can multiply together to get another number (they break a number down). <strong>Multiples</strong> are what you get when you multiply a number by 1, 2, 3, 4... (they build a number up like counting by 5s or 10s).",
+                errors: [
+                    "<strong>Confusing the two words:</strong> Providing the multiples of a number when asked for the factors, or vice versa.",
+                    "<strong>Forgetting 1 and the number itself:</strong> 1 and the number itself are ALWAYS factors. (e.g., 1 and 12 are factors of 12).",
+                    "<strong>Confusing GCF and LCM:</strong> For GCF (Greatest Common Factor), you want the biggest number that divides INTO both. For LCM (Least Common Multiple), you want the smallest number they both grow into."
+                ]
+            },
+            algebra: {
+                title: "GEMA & Algebra Guide",
+                guide: "For Order of Operations, use GEMA: <strong>G</strong>rouping symbols (), [], then <strong>E</strong>xponents, then <strong>M</strong>ultiplication & Division (Left to Right), then <strong>A</strong>ddition & Subtraction (Left to Right). For Algebra, remember the golden rule: Whatever you do to one side of the equals sign, you MUST do to the other side.",
+                errors: [
+                    "<strong>Multiplying before Dividing:</strong> Thinking Multiplication always comes first. M & D are equal priority! Just read them left to right like a book.",
+                    "<strong>Not doing the opposite:</strong> Trying to solve x + 5 = 10 by adding 5 to both sides instead of subtracting 5.",
+                    "<strong>Failing to distribute:</strong> In a problem like 2(x + 3), multiplying the 2 by the x, but forgetting to multiply the 2 by the 3."
+                ]
+            }
+        };
+
+        function showView(viewId) {
+            const homeView = document.getElementById('home-view');
+            const dynamicView = document.getElementById('dynamic-view-container');
+            const homeBtn = document.getElementById('home-btn');
+
+            if (viewId === 'home') {
+                homeView.classList.remove('hidden');
+                dynamicView.classList.add('hidden');
+                homeBtn.classList.add('hidden');
+            } else {
+                homeView.classList.add('hidden');
+                dynamicView.classList.remove('hidden');
+                homeBtn.classList.remove('hidden');
+                
+                // Trigger dynamic generation instead of showing static HTML
+                renderView(viewId);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function openHelp(category) {
+            const data = helpData[category];
+            if (!data) return;
+
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-guide').innerHTML = data.guide;
+            
+            const errorsList = document.getElementById('modal-errors');
+            errorsList.innerHTML = ''; 
+            data.errors.forEach(error => {
+                const li = document.createElement('li');
+                li.innerHTML = error;
+                errorsList.appendChild(li);
+            });
+
+            document.getElementById('help-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeHelp() {
+            document.getElementById('help-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function toggleParentGuide() {
+            const content = document.getElementById('parent-guide-content');
+            const chevron = document.getElementById('guide-chevron');
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.classList.add('fade-in');
+                chevron.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                content.classList.remove('fade-in');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        document.getElementById('help-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeHelp();
+        });
+    </script>
+</body>
+</html>
